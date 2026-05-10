@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InAmigos Foundation - Website Improvement Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:#0f172a;color:#e2e8f0;line-height:1.7}
+.cover{min-height:60vh;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#0f172a,#1e3a5f);padding:60px 20px}
+.cover h1{font-size:2.5rem;font-weight:800;background:linear-gradient(90deg,#0ea5e9,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.cover h2{font-size:1.1rem;color:#94a3b8;font-weight:400;margin-bottom:20px}
+.cover-meta{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-top:16px;color:#64748b;font-size:0.9rem}
+.wrap{max-width:900px;margin:0 auto;padding:40px 20px}
+h2.sh{font-size:1.6rem;font-weight:800;margin:40px 0 8px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08)}
+.tag{display:inline-block;padding:3px 12px;border-radius:20px;font-size:0.75rem;font-weight:700;margin-bottom:12px}
+.tc{background:rgba(239,68,68,0.15);color:#ef4444}
+.th{background:rgba(245,158,11,0.15);color:#f59e0b}
+.tm{background:rgba(14,165,233,0.15);color:#0ea5e9}
+/* ANNOTATED SCREENSHOT CONTAINER */
+.ss-wrap{position:relative;border-radius:14px;overflow:hidden;margin:20px 0;border:2px solid rgba(255,255,255,0.1)}
+.ss-wrap img{width:100%;display:block}
+.ann{position:absolute;background:rgba(239,68,68,0.92);color:#fff;font-size:0.72rem;font-weight:700;padding:5px 10px;border-radius:6px;max-width:220px;line-height:1.3;backdrop-filter:blur(4px)}
+.ann::before{content:'';position:absolute;width:0;height:0}
+.ann.left::before{right:-8px;top:50%;transform:translateY(-50%);border:4px solid transparent;border-left-color:rgba(239,68,68,0.92)}
+.ann.right::before{left:-8px;top:50%;transform:translateY(-50%);border:4px solid transparent;border-right-color:rgba(239,68,68,0.92)}
+.ann.bottom::before{left:50%;top:-8px;transform:translateX(-50%);border:4px solid transparent;border-bottom-color:rgba(239,68,68,0.92)}
+.ann-dot{position:absolute;width:24px;height:24px;border-radius:50%;background:#ef4444;border:3px solid #fff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.65rem;font-weight:800}
+.ann-orange{background:rgba(245,158,11,0.92)}
+.ann-orange::before{border-left-color:rgba(245,158,11,0.92)!important;border-right-color:rgba(245,158,11,0.92)!important;border-bottom-color:rgba(245,158,11,0.92)!important}
+/* ISSUE BOXES */
+.ib{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px;margin:12px 0}
+.ib h3{font-size:1rem;margin-bottom:6px;color:#f1f5f9}
+.ib p,.ib li{color:#94a3b8;font-size:0.9rem}
+.ib ul{padding-left:18px;margin:6px 0}
+.fix{background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.2);border-radius:8px;padding:14px;margin-top:10px}
+.fix h4{color:#22c55e;font-size:0.85rem;margin-bottom:5px}
+.fix li{color:#86efac;font-size:0.83rem}
+.alert-r{padding:14px 18px;border-radius:8px;background:rgba(239,68,68,0.1);border-left:4px solid #ef4444;color:#fca5a5;font-size:0.9rem;margin:12px 0}
+.alert-g{padding:14px 18px;border-radius:8px;background:rgba(34,197,94,0.1);border-left:4px solid #22c55e;color:#86efac;font-size:0.9rem;margin:12px 0}
+/* SUMMARY CARDS */
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}
+.sc{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px;text-align:center}
+.sc .n{font-size:2rem;font-weight:800;margin-bottom:2px}
+.sc p{color:#94a3b8;font-size:0.85rem}
+.r .n{color:#ef4444} .o .n{color:#f59e0b} .b .n{color:#0ea5e9}
+/* TABLE */
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:0.88rem}
+th{background:rgba(14,165,233,0.12);color:#0ea5e9;text-align:left;padding:10px 12px}
+td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.05);color:#cbd5e1}
+.g{color:#22c55e} .red{color:#ef4444} .y{color:#f59e0b}
+code{background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:4px;font-size:0.82rem;color:#f59e0b}
+.footer-doc{text-align:center;padding:40px 20px;color:#475569;font-size:0.83rem;border-top:1px solid rgba(255,255,255,0.06);margin-top:40px}
+@media print{
+body{background:#fff;color:#1e293b}
+.cover{background:#fff;min-height:auto;padding:40px}
+.cover h1{-webkit-text-fill-color:#0284c7}
+.cover h2,.cover-meta{color:#475569}
+.ib,.sc{background:#f8fafc;border-color:#e2e8f0}
+.ib p,.ib li,td{color:#475569}
+th{background:#e0f2fe}
+h2.sh{border-color:#e2e8f0}
+.alert-r{background:#fef2f2;color:#b91c1c}
+.fix{background:#f0fdf4}.fix li,.fix h4{color:#166534}
+.footer-doc{color:#94a3b8}
+.ann{font-size:0.65rem;padding:3px 7px}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div>
+    <p style="color:#0ea5e9;font-weight:600;letter-spacing:2px;font-size:0.85rem;margin-bottom:8px">TASK 2 — WEBSITE ANALYSIS REPORT</p>
+    <h1>InAmigos Foundation</h1>
+    <h2>Website Improvement Analysis &amp; Recommendations</h2>
+    <div style="width:70px;height:3px;background:linear-gradient(90deg,#0ea5e9,#f59e0b);margin:16px auto;border-radius:2px"></div>
+    <div class="cover-meta">
+      <span>🌐 inamigosfoundation.org.in</span>
+      <span>📅 May 9, 2026</span>
+      <span>🐛 18 Issues Found</span>
+      <span>📋 Prepared by: Web Dev Intern</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- SUMMARY -->
+<h2 class="sh">📋 Executive Summary</h2>
+<p style="color:#94a3b8;margin:10px 0 16px">Analysis of the live InAmigos Foundation website found <strong style="color:#ef4444">18 issues</strong> across 6 categories. Screenshots below are annotated with highlighted problem areas.</p>
+<div class="sg">
+  <div class="sc r"><div class="n">5</div><p>🔴 Critical<br>Security &amp; Broken Pages</p></div>
+  <div class="sc o"><div class="n">8</div><p>🟠 High Priority<br>Design, UX &amp; Content</p></div>
+  <div class="sc b"><div class="n">5</div><p>🟡 Medium Priority<br>Mobile, SEO &amp; Performance</p></div>
+</div>
+
+<!-- ===== SCREENSHOT 1: HERO ===== -->
+<h2 class="sh">📸 Screenshot 1 — Hero &amp; Navigation</h2>
+<span class="tag tc">CRITICAL ISSUES HIGHLIGHTED</span>
+<div class="ss-wrap">
+  <img src="images/hero_community_1777999812939.png" alt="Hero Section Screenshot" style="max-height:400px;object-fit:cover;object-position:top">
+  <!-- Annotation 1 - top right: no mobile menu -->
+  <div class="ann left" style="top:8px;right:8px">⚠️ #1 No hamburger menu — mobile users CANNOT navigate</div>
+  <!-- Annotation 2 - bottom center: no slider controls -->
+  <div class="ann bottom" style="bottom:12px;left:30%">⚠️ #2 Hero slider has NO prev/next arrows or dot indicators</div>
+  <!-- Annotation 3 - bottom left: no trust badges -->
+  <div class="ann bottom ann-orange" style="bottom:60px;left:4%">💡 #3 No trust badges (ISO, 80G, NITI Aayog) shown near CTA</div>
+</div>
+
+<div class="ib">
+  <h3>Issues Found in Hero Section</h3>
+  <ul>
+    <li>❌ Nav links hidden on mobile — no hamburger menu implemented (code says "Could add here")</li>
+    <li>❌ Hero carousel auto-rotates with no user controls (no arrows, no dots, no pause button)</li>
+    <li>❌ CTA buttons have no trust indicators nearby — donors need reassurance</li>
+  </ul>
+  <div class="fix"><h4>✅ Fix:</h4><ul>
+    <li>Add hamburger menu with slide-out drawer for mobile (&lt;768px)</li>
+    <li>Add prev/next arrows + dot indicators to hero slider</li>
+    <li>Add credential badges (ISO, 80G, NITI Aayog) below CTA buttons</li>
+  </ul></div>
+</div>
+
+<!-- ===== SCREENSHOT 2: ABOUT ===== -->
+<h2 class="sh">📸 Screenshot 2 — About Section</h2>
+<span class="tag th">HIGH PRIORITY</span>
+<div class="ss-wrap">
+  <img src="images/IAF.jpeg" alt="About / Logo Section" style="width:100%;max-height:350px;object-fit:contain;background:#1e293b;padding:30px">
+  <div class="ann bottom" style="bottom:10px;left:5%">⚠️ #4 About section uses LOGO as image — no real community photo</div>
+  <div class="ann left" style="top:10px;right:5%">⚠️ #5 Wall of text — no visual hierarchy, no milestone timeline</div>
+</div>
+
+<div class="ib">
+  <h3>Issues Found in About Section</h3>
+  <ul>
+    <li>❌ Logo used as the only "image" in the About section — missed opportunity</li>
+    <li>❌ All info crammed in one paragraph — no visual breaks, no credential badges</li>
+    <li>❌ No founder photo (Mr. Govind Shukla) — adds human trust factor</li>
+    <li>❌ No milestone/timeline showing organization growth since Sept 2020</li>
+  </ul>
+  <div class="fix"><h4>✅ Fix:</h4><ul>
+    <li>Add real community photos instead of logo</li>
+    <li>Break into subsections with icon badges for each credential</li>
+    <li>Add founder photo and a brief timeline of milestones</li>
+  </ul></div>
+</div>
+
+<!-- ===== SCREENSHOT 3: PROJECTS ===== -->
+<h2 class="sh">📸 Screenshot 3 — Projects Section</h2>
+<span class="tag th">HIGH PRIORITY</span>
+<div class="ss-wrap">
+  <img src="images/ProjectSeva.png" alt="Projects Section" style="width:100%;max-height:320px;object-fit:cover">
+  <div class="ann bottom" style="bottom:10px;left:5%">⚠️ #6 Cards have no "Donate for this project" button — missed conversions</div>
+  <div class="ann left" style="top:10px;right:5%">💡 #7 No progress/goal bar showing fundraising status per project</div>
+</div>
+
+<div class="ib">
+  <h3>Issues Found in Projects Section</h3>
+  <ul>
+    <li>❌ Each project card has "Learn More" but no direct "Donate" or "Volunteer" CTA</li>
+    <li>❌ No fundraising progress bars (e.g., "₹45,000 of ₹1,00,000 raised")</li>
+    <li>❌ Live website's Causes page is completely EMPTY — projects not shown there</li>
+  </ul>
+  <div class="fix"><h4>✅ Fix:</h4><ul>
+    <li>Add "Donate to this Project" button on each card</li>
+    <li>Add fundraising progress bars for engagement</li>
+    <li>Populate the live /causes page with these project cards</li>
+  </ul></div>
+</div>
+
+<!-- ===== SCREENSHOT 4: IMPACT STATS ===== -->
+<h2 class="sh">📸 Screenshot 4 — Social Impact Stats</h2>
+<span class="tag tm">MEDIUM PRIORITY</span>
+<div class="ss-wrap" style="background:#0f172a;padding:20px">
+  <img src="images/Empower.png" alt="Impact Stats Section" style="width:100%;max-height:300px;object-fit:cover;border-radius:10px">
+  <div class="ann bottom" style="bottom:10px;left:5%">💡 #8 Stats are STATIC — no animated count-up effect on scroll</div>
+  <div class="ann left" style="top:10px;right:5%">💡 #9 No source citations for the numbers — reduces credibility</div>
+</div>
+
+<div class="ib">
+  <h3>Issues Found in Stats Section</h3>
+  <ul>
+    <li>❌ Numbers (50K+, 10K+, 5K+, 15K+) are static — no count-up animation</li>
+    <li>❌ No source/date info — where do these numbers come from?</li>
+    <li>❌ Live site shows raw numbers (200, 28, 6, 50000) with no formatting or icons</li>
+  </ul>
+  <div class="fix"><h4>✅ Fix:</h4><ul>
+    <li>Add JavaScript count-up animation on scroll (CountUp.js)</li>
+    <li>Add small "as of 2024" citation below each stat</li>
+    <li>Fix live site stats section — add icons and proper formatting</li>
+  </ul></div>
+</div>
+
+<!-- ===== SCREENSHOT 5: GALLERY ===== -->
+<h2 class="sh">📸 Screenshot 5 — Gallery Section</h2>
+<span class="tag tc">CRITICAL — LIVE SITE IS EMPTY</span>
+<div class="ss-wrap">
+  <img src="images/SkillDevelopment.png" alt="Gallery Section" style="width:100%;max-height:320px;object-fit:cover">
+  <div class="ann bottom" style="bottom:10px;left:5%">🚨 #10 LIVE SITE gallery page is completely EMPTY — zero images!</div>
+  <div class="ann left" style="top:10px;right:5%">💡 #11 No lightbox/fullscreen view for gallery images</div>
+</div>
+
+<div class="ib">
+  <h3>Issues Found in Gallery Section</h3>
+  <ul>
+    <li>❌ The live site's /gallery page shows NO images at all</li>
+    <li>❌ Local version uses some Unsplash stock photos — not real InAmigos event photos</li>
+    <li>❌ No category filter (e.g., filter by Project SEVA, Jeev, Udaan)</li>
+    <li>❌ No lightbox — clicking an image does nothing</li>
+  </ul>
+  <div class="fix"><h4>✅ Fix:</h4><ul>
+    <li>Upload real event/activity photos to the live gallery</li>
+    <li>Add category filter tabs for each project</li>
+    <li>Implement lightbox for fullscreen image viewing</li>
+  </ul></div>
+</div>
+
+<!-- ===== SECURITY ===== -->
+<h2 class="sh">🚨 Area 6 — Critical Security Breach (Live Site)</h2>
+<span class="tag tc">CRITICAL — WEBSITE HACKED</span>
+<div class="alert-r">
+  <strong>⚠️ Every page on the live website contains hidden "slot gacor" gambling spam links injected into the HTML!</strong><br>
+  Pages affected: Homepage, About Us, Contact, Causes, Gallery — ALL pages.
+</div>
+<div class="ib">
+  <h3>Evidence</h3>
+  <p>At the top of every live page HTML source, spam links appear:<br>
+  <code>[slot gacor](https://www.isaeindia.com/)</code><br>
+  <code>[slot gacor](https://campusvirtual.upso.edu.ar/)</code> ... and more</p>
+  <div class="fix"><h4>✅ Urgent Fix Required:</h4><ul>
+    <li>Audit server for malware/backdoors immediately</li>
+    <li>Change all admin passwords and FTP credentials</li>
+    <li>Update CMS and all plugins</li>
+    <li>Install Web Application Firewall (WAF)</li>
+  </ul></div>
+</div>
+
+<!-- COMPARISON TABLE -->
+<h2 class="sh">🎯 Live Site vs. Your Improved Local Version</h2>
+<table>
+<thead><tr><th>Feature</th><th>Live Site</th><th>Your Local Version</th></tr></thead>
+<tbody>
+<tr><td>Spam / Security</td><td class="red">❌ Hacked on ALL pages</td><td class="g">✅ Clean</td></tr>
+<tr><td>Mobile Navigation</td><td class="red">❌ No hamburger menu</td><td class="y">⚠️ Still missing</td></tr>
+<tr><td>Project Cards</td><td class="y">⚠️ Basic layout</td><td class="g">✅ Interactive expand/collapse</td></tr>
+<tr><td>Gallery Page</td><td class="red">❌ Completely empty</td><td class="g">✅ Has images + hover overlays</td></tr>
+<tr><td>Hero Section</td><td class="y">⚠️ Slider with no controls</td><td class="g">✅ Clean single hero + animations</td></tr>
+<tr><td>Footer Year</td><td class="red">❌ JS not rendering</td><td class="g">✅ Works correctly</td></tr>
+<tr><td>Animations</td><td class="red">❌ None</td><td class="g">✅ fadeIn animations</td></tr>
+<tr><td>Design Quality</td><td class="y">⚠️ Generic template</td><td class="g">✅ Modern glassmorphism</td></tr>
+<tr><td>Contact Form</td><td class="red">❌ No form</td><td class="red">❌ No form (both missing)</td></tr>
+<tr><td>Social Links in Footer</td><td class="red">❌ Empty "Follow us"</td><td class="g">✅ Working social icons</td></tr>
+</tbody>
+</table>
+
+<!-- ACTION PLAN -->
+<h2 class="sh">📊 Prioritized Action Plan</h2>
+<table>
+<thead><tr><th>#</th><th>Action</th><th>Priority</th><th>Effort</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Remove spam links &amp; secure server</td><td class="red">🔴 Critical</td><td>Medium</td></tr>
+<tr><td>2</td><td>Populate empty Causes &amp; Gallery pages</td><td class="red">🔴 Critical</td><td>Low</td></tr>
+<tr><td>3</td><td>Fix broken footer year JS</td><td class="red">🔴 Critical</td><td>Very Low</td></tr>
+<tr><td>4</td><td>Add mobile hamburger menu</td><td class="y">🟠 High</td><td>Medium</td></tr>
+<tr><td>5</td><td>Add contact form + Google Maps</td><td class="y">🟠 High</td><td>Medium</td></tr>
+<tr><td>6</td><td>Add credential badges to About section</td><td class="y">🟠 High</td><td>Low</td></tr>
+<tr><td>7</td><td>Fix empty "Follow Us" social section</td><td class="y">🟠 High</td><td>Very Low</td></tr>
+<tr><td>8</td><td>Add hero slider controls</td><td class="g">🟡 Medium</td><td>Low</td></tr>
+<tr><td>9</td><td>Add animated stat counters</td><td class="g">🟡 Medium</td><td>Low</td></tr>
+<tr><td>10</td><td>Add per-project Donate buttons</td><td class="g">🟡 Medium</td><td>Low</td></tr>
+<tr><td>11</td><td>Add fundraising progress bars</td><td class="g">🟡 Medium</td><td>Medium</td></tr>
+<tr><td>12</td><td>Add SEO meta tags &amp; structured data</td><td class="g">🟡 Medium</td><td>Low</td></tr>
+</tbody>
+</table>
+
+<div class="alert-g">
+  <strong>💡 Key Takeaway:</strong> Your local version already solves most visual issues. Adding a mobile hamburger menu + contact form would make it fully deployment-ready as a replacement for the hacked live site.
+</div>
+
+</div><!-- end wrap -->
+
+<div class="footer-doc">
+  <p style="margin-bottom:4px">InAmigos Foundation — Website Improvement Analysis</p>
+  <p>Prepared as part of Web Development Internship · Task 2 · May 2026</p>
+  <p style="margin-top:6px">#InAmigos #WebsiteAnalysis #UXImprovement #InAmigosFoundation</p>
+</div>
+
+</body>
+</html>
